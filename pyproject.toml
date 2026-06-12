@@ -1,12 +1,12 @@
 [project]
 name = "deep-research"
 version = "1.0.0"
-description = "Inference-time reasoning techniques and a ReAct deep-research agent with web search (ByteByteAI cohort project)"
+description = "A ReAct deep-research agent powered by Groq with live web search"
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
 authors = [{ name = "Your Name" }]
-keywords = ["llm", "reasoning", "chain-of-thought", "react-agent", "deep-research", "ollama"]
+keywords = ["llm", "react-agent", "deep-research", "groq", "langgraph", "web-search"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
@@ -15,19 +15,14 @@ classifiers = [
 ]
 
 dependencies = [
-    "openai>=1.68.0",
     "pydantic-settings>=2.7.0",
     "ddgs>=9.0.0",
     "langchain-core>=0.3.0",
-    "langchain-ollama>=0.3.0",
+    "langchain-groq>=1.1.0",
     "langgraph>=0.3.0",
 ]
 
 [project.optional-dependencies]
-gpt2 = [
-    "torch>=2.5.0",
-    "transformers>=4.48.0",
-]
 dev = [
     "ruff>=0.9.0",
     "ipython>=8.30.0",

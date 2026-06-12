@@ -4,7 +4,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    """Central configuration for models and Ollama endpoints."""
+    """Central configuration for the Groq-powered research agent."""
 
     model_config = SettingsConfigDict(
         env_file=".env",
@@ -12,11 +12,19 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
-    ollama_base_url: str = "http://localhost:11434/v1"
-    ollama_api_key: str = "ollama"
-    chat_model: str = "llama3.2:3b"
-    reasoning_model: str = "deepseek-r1:8b"
-    default_temperature: float = 0.7
+    # Groq API key — get one free at https://console.groq.com/keys
+    groq_api_key: str = ""
+
+    # Reasoning model used by the deep-research agent.
+    reasoning_model: str = "deepseek-r1-distill-llama-70b"
+
+    # Faster general model used for parallel runs / lighter tasks.
+    fast_model: str = "llama-3.3-70b-versatile"
+
+    default_temperature: float = 0.2
+
+    # Max web-search snippets fed back to the model per query.
+    search_results: int = 5
 
 
 settings = Settings()
